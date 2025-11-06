@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pothole Reporting - Register</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+</head>
+<body class="bg-gray-100">
+
+  <div class="flex items-center justify-center min-h-screen">
+    <div class="bg-white p-8 rounded-2xl shadow-md w-full max-w-md">
+      <h1 class="text-2xl font-bold mb-6 text-center">Register</h1>
+
+      <p id="regError" class="text-red-500 mb-3 hidden"></p>
+
+      <form id="registerForm" class="space-y-4">
+        <input
+          type="email"
+          id="regEmail"
+          placeholder="Email ID"
+          class="w-full p-2 border rounded"
+          required
+        />
+
+        <input
+          type="password"
+          id="regPassword"
+          placeholder="Password"
+          class="w-full p-2 border rounded"
+          required
+        />
+
+        <input
+          type="password"
+          id="regConfirm"
+          placeholder="Confirm Password"
+          class="w-full p-2 border rounded"
+          required
+        />
+
+        <!-- Role Selection -->
+        <div class="flex flex-col space-y-2">
+          <label class="text-sm font-medium text-gray-700">Select Role:</label>
+          <div class="flex gap-4">
+            <label class="flex items-center gap-2">
+              <input type="radio" name="role" value="user" checked class="text-blue-600">
+              <span class="text-sm">User</span>
+            </label>
+            <label class="flex items-center gap-2">
+              <input type="radio" name="role" value="admin" class="text-blue-600">
+              <span class="text-sm">Admin</span>
+            </label>
+          </div>
+        </div>
+
+
+        <button
+          type="submit"
+          class="w-full bg-green-600 text-white py-2 rounded hover:bg-green-700"
+        >
+          Register
+        </button>
+      </form>
+
+      <p class="text-sm text-center mt-4">
+        Already registered?
+        <a href="login.html" class="text-blue-600">Login</a>
+      </p>
+    </div>
+  </div>
+
+<script>
+document.getElementById("registerForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const email = document.getElementById("regEmail").value;
+  const pass = document.getElementById("regPassword").value;
+  const conf = document.getElementById("regConfirm").value;
+
+  // ✅ Password check
+  if (pass !== conf) {
+    alert("Passwords do not match ❌");
+    return;
+  }
+
+  const role = document.querySelector('input[name="role"]:checked').value;
+  const res = await fetch('/register', {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, password: pass, role })
+  });
+
+  const data = await res.json();
+
+  if (!res.ok) {
+    const errorMsg = document.getElementById("regError");
+    errorMsg.innerText = data.message;
+    errorMsg.classList.remove("hidden");
+    return;
+  }
+
+  alert("✅ Registered Successfully! Please Login.");
+  window.location.href = "login.html";
+});
+</script>
+
+</body>
+</html>

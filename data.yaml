@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 3
+names: ['0', 'pot-pot - v1 2024-07-10 6-48am', 'pothole']
+
+roboflow:
+  workspace: harsh-htn2p
+  project: pothole-detection-rnh3l
+  version: 1
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/harsh-htn2p/pothole-detection-rnh3l/dataset/1

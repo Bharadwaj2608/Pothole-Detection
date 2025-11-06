@@ -1,0 +1,13 @@
+# requirements.txt
+# Inferred dependencies from scanning `app.py` and `geolocation.py`.
+# These are unpinned to let you choose versions; pin them (e.g. Flask==2.3.2)
+# for reproducible installs if desired.
+
+Flask
+Flask-Cors
+requests
+geocoder
+opencv-python
+numpy
+ultralytics
+psutil

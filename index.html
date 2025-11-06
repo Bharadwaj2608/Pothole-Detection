@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pothole Complaint Management - Admin Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<header class="header">
+    <div class="header-content">
+        <div class="header-left">
+            <button class="menu-btn" id="menuBtn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+            <h1>Pothole Complaint Management</h1>
+        </div>
+        <div class="header-right">
+            <span class="admin-label">Admin Dashboard</span>
+        </div>
+    </div>
+</header>
+
+<main class="main-content">
+    <div class="container">
+
+        <!-- Statistics Cards -->
+        <div class="stats-grid">
+            <div class="stat-card stat-total">
+                <div class="stat-header">
+                    <h3>Total Complaints</h3>
+                </div>
+                <div class="stat-value stat-value-blue" id="totalCount">0</div>
+            </div>
+
+            <div class="stat-card stat-pending">
+                <div class="stat-header">
+                    <h3>Pending</h3>
+                </div>
+                <div class="stat-value stat-value-orange" id="pendingCount">0</div>
+            </div>
+
+            <div class="stat-card stat-progress">
+                <div class="stat-header">
+                    <h3>In Progress</h3>
+                </div>
+                <div class="stat-value stat-value-yellow" id="inProgressCount">0</div>
+            </div>
+
+            <div class="stat-card stat-resolved">
+                <div class="stat-header">
+                    <h3>Resolved</h3>
+                </div>
+                <div class="stat-value stat-value-green" id="resolvedCount">0</div>
+            </div>
+        </div>
+
+        <!-- Charts -->
+        <div class="charts-grid">
+            <div class="chart-card">
+                <h3>Complaints by Status</h3>
+                <div class="chart-container">
+                    <canvas id="statusChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <h3>Complaint Trends</h3>
+                <div class="chart-container">
+                    <canvas id="trendsChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters-card">
+            <div class="filters-container">
+                <div class="search-box">
+                    <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                    <input type="text" id="searchInput" placeholder="Search by ID or location..." class="search-input">
+                </div>
+                <select id="statusFilter" class="filter-select">
+                    <option value="all">All Statuses</option>
+                    <option value="pending">Pending</option>
+                    <option value="in-progress">In Progress</option>
+                    <option value="resolved">Resolved</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Complaints Table -->
+        <div class="table-card">
+            <div class="table-container">
+                <table class="complaints-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Location</th>
+                            <th>Status</th>
+                            <th>Reported Date</th>
+                            <th>Reported By</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="complaintsTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</main>
+
+<!-- Complaint Modal -->
+<div id="complaintModal" class="modal">
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 id="modalTitle">Complaint Details</h2>
+            <p id="modalId" class="modal-subtitle"></p>
+            <button class="modal-close" id="modalClose">
+                <svg width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" viewBox="0 0 24 24">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+
+        <div class="modal-body">
+            <div class="modal-image-container">
+                <img id="modalImage" src="" alt="Pothole image" class="modal-image">
+            </div>
+
+            <div class="modal-section">
+                <h4>Location</h4>
+                <p id="modalLocation"></p>
+                <p id="modalCoordinates" class="text-muted"></p>
+            </div>
+
+            <div class="modal-section">
+                <h4>Reported Date</h4>
+                <p id="modalDate"></p>
+                <p id="modalReporter" class="text-muted"></p>
+            </div>
+
+            <div class="modal-section">
+                <h4>Update Status</h4>
+                <select id="modalStatusSelect" class="status-select">
+                    <option value="pending">Pending</option>
+                    <option value="in-progress">In Progress</option>
+                    <option value="resolved">Resolved</option>
+                </select>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="toast" class="toast">
+    <span id="toastMessage"></span>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
